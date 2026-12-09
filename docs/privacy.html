@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Privacy policy for v2s, live bilingual subtitles for macOS." />
+  <meta name="theme-color" content="#0a0c10" />
+  <title>Privacy Policy — v2s</title>
+  <link rel="icon" href="assets/app-icon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .legal { padding: calc(var(--header-h) + 3rem) 0 4rem; }
+    .legal article { max-width: 720px; }
+    .legal h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; margin: 0 0 0.5rem; }
+    .legal h2 { font-size: 1.25rem; margin: 2.25rem 0 0.5rem; }
+    .legal p, .legal li { color: var(--text-muted); }
+    .legal ul { padding-left: 1.25rem; }
+    .legal a { color: var(--accent); }
+    .legal .updated { color: var(--text-dim); margin: 0 0 2rem; }
+    .legal #zh { scroll-margin-top: calc(var(--header-h) + 1rem); }
+    .legal .divider { border: 0; border-top: 1px solid var(--border); margin: 4rem 0 3rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="v2s home">
+        <img src="assets/app-icon.png" alt="" width="32" height="32" class="brand-icon" />
+        <span class="brand-name">v2s</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="#zh" lang="zh-CN">中文</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <div class="container">
+      <article lang="en">
+        <h1>Privacy Policy</h1>
+        <p class="updated">Last updated: December 9, 2026</p>
+
+        <p>v2s is a macOS app made by an independent developer, Peifan Li. This policy applies to every version of v2s, including the Mac App Store version and the version downloaded from GitHub.</p>
+
+        <h2>The short version</h2>
+        <p>v2s does not collect, store, sell or share your personal data. There is no account, no analytics, no advertising, no tracking and no v2s server.</p>
+
+        <h2>Audio and speech</h2>
+        <ul>
+          <li>v2s listens only to the source you choose (your microphone or one app) and only while a session is running.</li>
+          <li>Speech is turned into text by Apple's Speech framework. When the selected language has an on-device model, recognition happens on your Mac.</li>
+          <li>For languages without an on-device model, macOS sends the audio to Apple's speech recognition servers. That processing is done by Apple under <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Apple's Privacy Policy</a>. v2s never sends audio or text to servers of its own.</li>
+        </ul>
+
+        <h2>Translation and summaries</h2>
+        <ul>
+          <li>Translation uses Apple's Translation framework on your Mac. Language packs are downloaded and managed by macOS.</li>
+          <li>Transcript summaries use Apple Intelligence on your Mac where it is available, and a summary computed by v2s on your Mac everywhere else.</li>
+        </ul>
+
+        <h2>What stays on your Mac</h2>
+        <ul>
+          <li>Your settings, such as languages, subtitle style and glossary, are saved on your Mac.</li>
+          <li>The transcript of a session is kept in memory while the app runs. It is removed when you clear it or quit v2s.</li>
+          <li>Nothing is uploaded to the developer.</li>
+        </ul>
+
+        <h2>Permissions</h2>
+        <p>v2s asks for Speech Recognition, Microphone and Audio Capture access. It uses them only to create subtitles for the source you choose. You can turn them off at any time in System Settings &gt; Privacy &amp; Security.</p>
+
+        <h2>Network connections</h2>
+        <p>v2s connects to the internet only through Apple's frameworks (server-based speech recognition and language downloads) and when you open a link. The version downloaded from GitHub can check GitHub for updates; that request goes to GitHub and includes standard information such as your IP address and the app version. The Mac App Store version is updated by the App Store.</p>
+
+        <h2>Children</h2>
+        <p>v2s collects no data from anyone, including children.</p>
+
+        <h2>Changes</h2>
+        <p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about privacy: open an issue at <a href="https://github.com/franklioxygen/v2s/issues" rel="noopener noreferrer">github.com/franklioxygen/v2s/issues</a>.</p>
+      </article>
+
+      <hr class="divider" />
+
+      <article lang="zh-CN" id="zh">
+        <h1>隐私政策</h1>
+        <p class="updated">最后更新：2026 年 12 月 9 日</p>
+
+        <p>v2s 是独立开发者 Peifan Li 开发的 macOS App。本政策适用于 v2s 的所有版本，包括 Mac App Store 版和从 GitHub 下载的版本。</p>
+
+        <h2>简要说明</h2>
+        <p>v2s 不收集、不存储、不出售也不共享你的个人数据。没有账号，没有统计分析，没有广告，没有追踪，也没有 v2s 服务器。</p>
+
+        <h2>音频与语音</h2>
+        <ul>
+          <li>v2s 只在会话运行期间，收听你选择的来源（麦克风或某一个 App）。</li>
+          <li>语音由 Apple 的语音框架转成文字。所选语言有本机模型时，识别在你的 Mac 上完成。</li>
+          <li>没有本机模型的语言，macOS 会把音频发送到 Apple 的语音识别服务器，由 Apple 按照 <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer">Apple 隐私政策</a> 处理。v2s 从不把音频或文字发送到它自己的服务器。</li>
+        </ul>
+
+        <h2>翻译与摘要</h2>
+        <ul>
+          <li>翻译使用 Apple 翻译框架，在你的 Mac 上完成。语言包由 macOS 下载和管理。</li>
+          <li>字幕记录摘要在可用时使用你 Mac 上的 Apple 智能，其他情况下由 v2s 在你的 Mac 上计算。</li>
+        </ul>
+
+        <h2>只保存在你 Mac 上的内容</h2>
+        <ul>
+          <li>你的设置，例如语言、字幕样式和术语表，保存在你的 Mac 上。</li>
+          <li>会话的字幕记录在 App 运行期间保存在内存中，你清空或退出 v2s 后即被删除。</li>
+          <li>不会向开发者上传任何内容。</li>
+        </ul>
+
+        <h2>权限</h2>
+        <p>v2s 会请求语音识别、麦克风和音频捕获权限，只用于为你选择的来源生成字幕。你可以随时在「系统设置」&gt;「隐私与安全性」中关闭。</p>
+
+        <h2>网络连接</h2>
+        <p>v2s 只通过 Apple 的框架联网（服务器语音识别和语言下载），以及在你打开链接时联网。从 GitHub 下载的版本会向 GitHub 检查更新，这个请求会发送到 GitHub，包含 IP 地址和 App 版本等常规信息。Mac App Store 版由 App Store 负责更新。</p>
+
+        <h2>儿童</h2>
+        <p>v2s 不收集任何人的数据，包括儿童。</p>
+
+        <h2>政策变更</h2>
+        <p>如果本政策有变更，新版本会发布在本页面，并更新日期。</p>
+
+        <h2>联系方式</h2>
+        <p>隐私相关问题：请在 <a href="https://github.com/franklioxygen/v2s/issues" rel="noopener noreferrer">github.com/franklioxygen/v2s/issues</a> 提交 issue。</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/app-icon.png" alt="" width="24" height="24" />
+        <span>v2s</span>
+      </div>
+      <p class="footer-meta"><a href="./">franklioxygen.github.io/v2s</a></p>
+    </div>
+  </footer>
+</body>
+</html>

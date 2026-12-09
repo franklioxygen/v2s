@@ -160,6 +160,8 @@
         license: "MIT License · ",
         docLink: "中文文档",
         docHref: "https://github.com/franklioxygen/v2s/blob/main/README.zh-CN.md",
+        privacy: "Privacy Policy",
+        privacyHref: "privacy.html",
       },
     },
     zh: {
@@ -306,6 +308,8 @@
         license: "MIT 许可证 · ",
         docLink: "English Doc",
         docHref: "https://github.com/franklioxygen/v2s/blob/main/README.md",
+        privacy: "隐私政策",
+        privacyHref: "privacy.html#zh",
       },
     },
   };
