@@ -62,3 +62,26 @@ jobs:
             fi
           fi
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist"
+
+      # The App Store lists the languages the bundle declares, and macOS uses them
+      # for the permission prompts. The interface strings live in Swift, so nothing
+      # else notices when a language is missing here.
+      - name: Check the bundle declares every interface language
+        run: |
+          APP=".build/ci/Build/Products/Release/v2s.app"
+          LANGUAGES="$(sed -n '/static let interface/,/^    ]/s/.*LanguageOption(id: "\([^"]*\)".*/\1/p' \
+            Sources/V2SApp/Models/LanguageOption.swift)"
+          if [ -z "$LANGUAGES" ]; then
+            echo "::error::Could not read the interface languages from LanguageOption.swift"
+            exit 1
+          fi
+          for language in $LANGUAGES; do
+            STRINGS="$APP/Contents/Resources/$language.lproj/InfoPlist.strings"
+            for key in NSAudioCaptureUsageDescription NSMicrophoneUsageDescription NSSpeechRecognitionUsageDescription; do
+              if ! plutil -extract "$key" raw "$STRINGS" > /dev/null; then
+                echo "::error::Config/InfoPlist.xcstrings has no $key for $language"
+                exit 1
+              fi
+            done
+          done
+          echo "Declared:" $LANGUAGES
