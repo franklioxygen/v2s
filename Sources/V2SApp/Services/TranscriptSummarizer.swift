@@ -3,6 +3,35 @@ import NaturalLanguage
 #if canImport(FoundationModels)
 import FoundationModels
 #endif
+#if APPSTORE
+import StoreKit
+#endif
+
+/// Decides whether summaries may use Apple's generative model.
+///
+/// China mainland only lets apps offer AI-generated content with an approved
+/// filing, so the App Store version sold there keeps to the extractive summary.
+enum GenerativeSummaryPolicy {
+    static func isAllowed() async -> Bool {
+#if APPSTORE
+        isAllowed(
+            storefrontCountryCode: await Storefront.current?.countryCode,
+            regionCode: Locale.current.region?.identifier
+        )
+#else
+        true
+#endif
+    }
+
+    /// The storefront decides when it is known. The Mac's region stands in for
+    /// it otherwise, for example when nobody is signed in to the App Store.
+    static func isAllowed(storefrontCountryCode: String?, regionCode: String?) -> Bool {
+        if let storefrontCountryCode {
+            return storefrontCountryCode != "CHN"
+        }
+        return regionCode != "CN"
+    }
+}
 
 enum TranscriptSummarizer {
     static func summarize(text: String, languageID: String) async throws -> String {
@@ -12,7 +41,7 @@ enum TranscriptSummarizer {
         }
 
 #if canImport(FoundationModels)
-        if #available(macOS 26.0, *) {
+        if #available(macOS 26.0, *), await GenerativeSummaryPolicy.isAllowed() {
             do {
                 let summary = try await foundationModelSummary(
                     text: trimmedText,
