@@ -19,6 +19,14 @@
 </p>
 
 <p align="center">
+  <a href="https://apps.apple.com/app/id6845206237?mt=12"><img src="docs/assets/mac-app-store-badge-zh-CN.svg" alt="Mac App Store 下载" height="48"></a>
+</p>
+
+<p align="center">
+  App Store 版暂未在中国大陆上架，可以改用 Homebrew 或手动安装。
+</p>
+
+<p align="center">
   <img src="https://github.com/user-attachments/assets/b65167ee-ae7e-4e37-8316-ebd200ae89a7" alt="Mar-20-2026 11-08-59">
 </p>
 
@@ -110,3 +118,5 @@ swift build -c release --arch x86_64
 ## 许可证
 
 MIT
+
+Apple、Apple 标志、Mac 和 macOS 是 Apple Inc. 在美国及其他国家和地区注册的商标。App Store 是 Apple Inc. 的服务标记。

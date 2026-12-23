@@ -19,6 +19,10 @@
 </p>
 
 <p align="center">
+  <a href="https://apps.apple.com/app/id6845206237?mt=12"><img src="docs/assets/mac-app-store-badge-en.svg" alt="Download on the Mac App Store" height="48"></a>
+</p>
+
+<p align="center">
   <img src="https://github.com/user-attachments/assets/b65167ee-ae7e-4e37-8316-ebd200ae89a7" alt="Mar-20-2026 11-08-59">
 </p>
 
@@ -120,3 +124,5 @@ swift build -c release --arch x86_64
 ## License
 
 MIT
+
+Apple, the Apple logo, Mac, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.
