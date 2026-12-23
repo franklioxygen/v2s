@@ -31,7 +31,10 @@
         title: "v2s: Live bilingual subtitles, private by design.",
         lead:
           "v2s turns microphone or app audio into a clean two-line subtitle bar for meetings, calls, streams, and videos. Hear the original language, read the translation, and stay on the window you already use.",
-        ctaDownload: "Download for macOS",
+        storeBadge: "assets/mac-app-store-badge-en.svg",
+        storeBadgeAlt: "Download on the Mac App Store",
+        storeNote: "In mainland China, please download v2s from GitHub.",
+        ctaDownload: "Download from GitHub",
         ctaQuickStart: "Quick start",
         ctaSource: "View source",
         demoTranslation: "Welcome back — glad you could join today's call.",
@@ -131,10 +134,11 @@
         eyebrow: "Quick start",
         title: "From download to first subtitle in minutes.",
         s1Title: "Download",
-        s1Body: "Grab the latest <code>.app.zip</code> from GitHub Releases.",
+        s1Body:
+          'Get v2s from the <a href="https://apps.apple.com/app/id6845206237?mt=12" target="_blank" rel="noopener noreferrer">Mac App Store</a>, or grab the latest <code>.app.zip</code> from GitHub Releases:',
         s2Title: "Install",
         s2Body:
-          "Unzip and drag <code>v2s.app</code> into Applications, then launch from the menu bar.",
+          "The App Store installs v2s for you. For the <code>.app.zip</code>, unzip it and drag <code>v2s.app</code> into Applications. Then open v2s and use it from the menu bar.",
         s3Title: "Build from source",
         s3Body: "Requires Xcode 26 or newer.",
         copy: "Copy",
@@ -157,6 +161,8 @@
         star: "Star on GitHub",
       },
       footer: {
+        trademarks:
+          "Apple, the Apple logo, Mac, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.",
         license: "MIT License · ",
         docLink: "中文文档",
         docHref: "https://github.com/franklioxygen/v2s/blob/main/README.zh-CN.md",
@@ -193,7 +199,10 @@
         title: "v2s：重视隐私的实时双语字幕。",
         lead:
           "v2s 将麦克风或应用音频转换为简洁的双行字幕条，适用于会议、通话、直播和视频。一边听原语言，一边读翻译，无需切换窗口。",
-        ctaDownload: "下载 macOS 版",
+        storeBadge: "assets/mac-app-store-badge-zh-CN.svg",
+        storeBadgeAlt: "Mac App Store 下载",
+        storeNote: "App Store 版暂未在中国大陆上架，请从 GitHub 下载。",
+        ctaDownload: "从 GitHub 下载",
         ctaQuickStart: "快速开始",
         ctaSource: "查看源码",
         demoTranslation: "欢迎回来，很高兴你能参加今天的通话。",
@@ -280,9 +289,11 @@
         eyebrow: "快速开始",
         title: "几分钟内从下载到首条字幕。",
         s1Title: "下载",
-        s1Body: "从 GitHub Releases 获取最新 <code>.app.zip</code>。",
+        s1Body:
+          '从 <a href="https://apps.apple.com/app/id6845206237?mt=12" target="_blank" rel="noopener noreferrer">Mac App Store</a> 获取，或从 GitHub Releases 下载最新的 <code>.app.zip</code>：',
         s2Title: "安装",
-        s2Body: "解压后将 <code>v2s.app</code> 拖入「应用程序」，从菜单栏启动。",
+        s2Body:
+          "App Store 会自动装好。如果下载的是 <code>.app.zip</code>，解压后将 <code>v2s.app</code> 拖入「应用程序」。然后打开 v2s，在菜单栏里使用。",
         s3Title: "从源码构建",
         s3Body: "需要 Xcode 26 或更高版本。",
         copy: "复制",
@@ -305,6 +316,8 @@
         star: "在 GitHub 标星",
       },
       footer: {
+        trademarks:
+          "Apple、Apple 标志、Mac 和 macOS 是 Apple Inc. 在美国及其他国家和地区注册的商标。App Store 是 Apple Inc. 的服务标记。",
         license: "MIT 许可证 · ",
         docLink: "English Doc",
         docHref: "https://github.com/franklioxygen/v2s/blob/main/README.md",

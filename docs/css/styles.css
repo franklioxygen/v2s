@@ -407,6 +407,30 @@ html[data-lang="zh"] body {
   margin: 0 0 2rem;
 }
 
+/* Apple's badge: at least 40px high, with a quarter of its height clear on every side. */
+.store-badge {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+}
+
+.store-badge img {
+  display: block;
+  width: auto;
+  height: 50px;
+}
+
+/* Chinese text is converted to Traditional in the browser, but a picture needs its own file. */
+html[lang="zh-TW"] .store-badge img,
+html[lang="zh-HK"] .store-badge img {
+  content: url("../assets/mac-app-store-badge-zh-Hant.svg");
+}
+
+.hero-note {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
@@ -969,6 +993,13 @@ html[data-lang="zh"] body {
 
 .footer-brand img {
   border-radius: 6px;
+}
+
+.footer-legal {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-dim);
 }
 
 .footer-meta {
