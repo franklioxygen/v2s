@@ -26,21 +26,16 @@
         download: "Download",
       },
       hero: {
-        badgeOnDevice: "Local-first",
-        badgeMac: "macOS 15+",
-        title: "v2s: Live bilingual subtitles, private by design.",
+        title: "Live bilingual subtitles, private by design.",
         lead:
-          "v2s turns microphone or app audio into a clean two-line subtitle bar for meetings, calls, streams, and videos. Hear the original language, read the translation, and stay on the window you already use.",
+          "v2s turns your microphone or any app's audio into a two‑line subtitle bar at the top of your screen. Hear the original, read the translation, and stay in the window you are using.",
         storeBadge: "assets/mac-app-store-badge-en.svg",
         storeBadgeAlt: "Download on the Mac App Store",
-        storeNote: "In mainland China, please download v2s from GitHub.",
         ctaDownload: "Download from GitHub",
-        ctaQuickStart: "Quick start",
-        ctaSource: "View source",
-        demoTranslation: "Welcome back — glad you could join today's call.",
-        demoSource: "欢迎回来，很高兴你能参加今天的通话。",
-        demoWindow: "Zoom — Team standup",
-        imgAlt: "A video call with four people",
+        facts: "Free and open source. Requires macOS 15 or later.",
+        storeNote: "In mainland China, download from GitHub.",
+        shot: "images/subtitles.en.webp",
+        shotAlt: "The v2s subtitle bar above a video call, with the translation over the original speech",
       },
       highlights: {
         h1Title: "Private by design",
@@ -80,16 +75,15 @@
         eyebrow: "How it works",
         title: "Three steps from download to subtitles.",
         step1Title: "Install",
-        step1Body:
-          "Download the latest release, unzip, and move <code>v2s.app</code> to Applications.",
+        step1Body: "Get v2s from the Mac App Store, Homebrew or GitHub.",
         step2Title: "Configure",
         step2Body:
           "Choose mic or app audio, set input and subtitle languages, grant permissions once.",
         step3Title: "Start",
         step3Body:
-          "Click Start in the menu bar — subtitles appear at the top of your screen in real time.",
-        caption: "Menu bar controls and language settings",
-        imgAlt: "v2s settings and menu bar interface",
+          "Click Start in the v2s menu. Subtitles appear at the top of your screen in real time.",
+        shot: "images/menu.en.webp",
+        shotAlt: "The v2s menu with the audio source, languages and Start button",
       },
       inputLangs: {
         eyebrow: "Input and subtitle languages",
@@ -132,20 +126,20 @@
       },
       quickStart: {
         eyebrow: "Quick start",
-        title: "From download to first subtitle in minutes.",
-        s1Title: "Download",
-        s1Body:
-          'Get v2s from the <a href="https://apps.apple.com/app/id6845206237?mt=12" target="_blank" rel="noopener noreferrer">Mac App Store</a>, or grab the latest <code>.app.zip</code> from GitHub Releases:',
-        s2Title: "Install",
-        s2Body:
-          "The App Store installs v2s for you. For the <code>.app.zip</code>, unzip it and drag <code>v2s.app</code> into Applications. Then open v2s and use it from the menu bar.",
-        s3Title: "Build from source",
-        s3Body: "Requires Xcode 26 or newer.",
+        title: "Three ways to install v2s.",
+        storeBody: "Installs and updates v2s for you. Not available in mainland China yet.",
+        storeLink: "Open the App Store",
+        brewBody: "Run this command in Terminal.",
+        directTitle: "Direct download",
+        directBody:
+          "Get the <code>.app.zip</code>, unzip it and drag <code>v2s.app</code> into Applications.",
+        directLink: "Go to the latest release",
+        sourceNote:
+          'Prefer to build it yourself? Clone the <a href="https://github.com/franklioxygen/v2s" target="_blank" rel="noopener noreferrer">source</a> and open <code>v2s.xcodeproj</code> in Xcode 26 or newer.',
         copy: "Copy",
         copied: "Copied",
         copyFailed: "Failed",
         copyCmd: "Copy command",
-        copyCmds: "Copy commands",
         permsTitle: "First-run permissions",
         perm1Title: "Speech Recognition",
         perm1Body: "transcribe audio to text",
@@ -157,7 +151,7 @@
       cta: {
         title: "Ready to follow every word?",
         body: "Free, open source, and built for macOS. Download v2s and keep your conversations accessible.",
-        download: "Download latest",
+        download: "Get it from the Mac App Store",
         star: "Star on GitHub",
       },
       footer: {
@@ -194,21 +188,16 @@
         download: "下载",
       },
       hero: {
-        badgeOnDevice: "本地优先",
-        badgeMac: "macOS 15+",
-        title: "v2s：重视隐私的实时双语字幕。",
+        title: '<span class="nowrap">重视隐私的</span><wbr /><span class="nowrap">实时双语字幕</span>',
         lead:
-          "v2s 将麦克风或应用音频转换为简洁的双行字幕条，适用于会议、通话、直播和视频。一边听原语言，一边读翻译，无需切换窗口。",
+          "v2s 把麦克风或任意 App 的声音变成双行字幕，显示在屏幕顶部。听原话，看译文，不用离开正在用的窗口。",
         storeBadge: "assets/mac-app-store-badge-zh-CN.svg",
         storeBadgeAlt: "Mac App Store 下载",
-        storeNote: "App Store 版暂未在中国大陆上架，请从 GitHub 下载。",
         ctaDownload: "从 GitHub 下载",
-        ctaQuickStart: "快速开始",
-        ctaSource: "查看源码",
-        demoTranslation: "欢迎回来，很高兴你能参加今天的通话。",
-        demoSource: "Welcome back — glad you could join today's call.",
-        demoWindow: "Zoom — 团队站会",
-        imgAlt: "四个人的视频会议",
+        facts: "免费开源，需要 macOS 15 或更高版本。",
+        storeNote: "中国大陆请从 GitHub 下载。",
+        shot: "images/subtitles.zh-CN.webp",
+        shotAlt: "v2s 字幕条显示在视频会议上方，译文在上，原文在下",
       },
       highlights: {
         h1Title: "隐私优先",
@@ -239,13 +228,13 @@
         eyebrow: "使用方式",
         title: "三步：从下载到字幕。",
         step1Title: "安装",
-        step1Body: "下载最新发布包，解压后将 <code>v2s.app</code> 移入「应用程序」。",
+        step1Body: "从 Mac App Store、Homebrew 或 GitHub 获取 v2s。",
         step2Title: "配置",
         step2Body: "选择麦克风或应用音频，设置输入与字幕语言，首次使用时授予权限。",
         step3Title: "开始",
-        step3Body: "在菜单栏点击 Start — 字幕实时出现在屏幕顶部。",
-        caption: "菜单栏控制与语言设置",
-        imgAlt: "v2s 设置界面与菜单栏",
+        step3Body: "在 v2s 菜单里点击「开始」，字幕就会实时出现在屏幕顶部。",
+        shot: "images/menu.zh-CN.webp",
+        shotAlt: "v2s 菜单，包含声音来源、语言和「开始」按钮",
       },
       inputLangs: {
         eyebrow: "输入与字幕语言",
@@ -287,20 +276,19 @@
       },
       quickStart: {
         eyebrow: "快速开始",
-        title: "几分钟内从下载到首条字幕。",
-        s1Title: "下载",
-        s1Body:
-          '从 <a href="https://apps.apple.com/app/id6845206237?mt=12" target="_blank" rel="noopener noreferrer">Mac App Store</a> 获取，或从 GitHub Releases 下载最新的 <code>.app.zip</code>：',
-        s2Title: "安装",
-        s2Body:
-          "App Store 会自动装好。如果下载的是 <code>.app.zip</code>，解压后将 <code>v2s.app</code> 拖入「应用程序」。然后打开 v2s，在菜单栏里使用。",
-        s3Title: "从源码构建",
-        s3Body: "需要 Xcode 26 或更高版本。",
+        title: "三种安装方式，任选一种",
+        storeBody: "自动安装和更新。暂未在中国大陆上架。",
+        storeLink: "打开 App Store",
+        brewBody: "在终端里运行这条命令。",
+        directTitle: "直接下载",
+        directBody: "下载 <code>.app.zip</code>，解压后把 <code>v2s.app</code> 拖到「应用程序」。",
+        directLink: "前往最新版本",
+        sourceNote:
+          '想自己编译？下载<a href="https://github.com/franklioxygen/v2s" target="_blank" rel="noopener noreferrer">源代码</a>，用 Xcode 26 或更高版本打开 <code>v2s.xcodeproj</code>。',
         copy: "复制",
         copied: "已复制",
         copyFailed: "失败",
         copyCmd: "复制命令",
-        copyCmds: "复制命令",
         permsTitle: "首次运行权限",
         perm1Title: "语音识别",
         perm1Body: "将音频转写为文本",
@@ -312,7 +300,7 @@
       cta: {
         title: "准备好听懂每一句话？",
         body: "免费开源，为 macOS 打造。下载 v2s，让对话更易理解。",
-        download: "下载最新版",
+        download: "从 Mac App Store 获取",
         star: "在 GitHub 标星",
       },
       footer: {
@@ -429,13 +417,23 @@
       if (!spec) return;
       spec.split(";").forEach((pair) => {
         const [attr, key] = pair.split(":").map((s) => s.trim());
-        if (attr && key) el.setAttribute(attr, t(key));
+        const value = key ? t(key) : "";
+        // A missing string keeps what the page already has. An empty src would make the badge vanish.
+        if (attr && value) el.setAttribute(attr, value);
       });
     });
 
+    // Converting text to Traditional cannot change a picture, so it names its own Traditional file.
+    if (htmlLang === "zh-TW" || htmlLang === "zh-HK") {
+      document.querySelectorAll("[data-src-hant]").forEach((el) => {
+        el.setAttribute("src", el.getAttribute("data-src-hant"));
+      });
+    }
+
     document.querySelectorAll("[data-i18n-href]").forEach((el) => {
       const key = el.getAttribute("data-i18n-href");
-      if (key) el.setAttribute("href", t(key));
+      const value = key ? t(key) : "";
+      if (value) el.setAttribute("href", value);
     });
 
     document.querySelectorAll(".lang-option").forEach((btn) => {

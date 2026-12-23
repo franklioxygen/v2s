@@ -49,6 +49,10 @@ img {
   display: block;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -336,194 +340,116 @@ html[data-lang="zh"] body {
 /* Hero */
 .hero {
   position: relative;
-  padding: clamp(3rem, 8vw, 5rem) 0 clamp(4rem, 10vw, 6rem);
+  padding: clamp(2.75rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem);
   overflow: hidden;
+  text-align: center;
 }
 
 .hero-glow {
   position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 60%;
-  max-width: 700px;
-  aspect-ratio: 1;
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 65%);
-  filter: blur(80px);
-  opacity: 0.5;
+  top: 8%;
+  left: 50%;
+  width: min(1100px, 100%);
+  aspect-ratio: 2;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, var(--accent-glow) 0%, transparent 100%);
+  filter: blur(60px);
+  opacity: 0.3;
   pointer-events: none;
 }
 
-.hero-grid {
-  display: grid;
-  gap: 3rem;
-  align-items: center;
+.hero-copy {
+  position: relative;
+  max-width: 47rem;
+  margin-inline: auto;
 }
 
-@media (min-width: 960px) {
-  .hero-grid {
-    grid-template-columns: 1fr 1.05fr;
-    gap: 2.5rem;
-  }
-}
-
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.35rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  border-radius: 999px;
-  background: var(--accent-dim);
-  color: var(--accent);
-  border: 1px solid rgba(94, 234, 212, 0.25);
-}
-
-.badge-muted {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-muted);
-  border-color: var(--border);
+.hero-icon {
+  margin: 0 auto 1.5rem;
+  border-radius: 18px;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 5vw, 3.15rem);
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.1rem, 5.6vw, 3.6rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
-  margin: 0 0 1.25rem;
+  text-wrap: balance;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .hero-lead {
-  font-size: clamp(1rem, 2vw, 1.125rem);
+  max-width: 38rem;
+  margin: 0 auto 2rem;
+  font-size: clamp(1rem, 2vw, 1.15rem);
   color: var(--text-muted);
-  max-width: 36em;
-  margin: 0 0 2rem;
+  text-wrap: balance;
 }
 
-/* Apple's badge: at least 40px high, with a quarter of its height clear on every side. */
+.download-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Apple's badge: at least 40px high, with a quarter of its height clear on every side.
+   The link takes the clicks, not the picture, so all of it works whatever the picture does. */
 .store-badge {
-  display: inline-block;
-  margin-bottom: 1.25rem;
+  display: block;
+  min-width: 175px;
+  height: 50px;
+  border-radius: 9px;
 }
 
 .store-badge img {
-  display: block;
   width: auto;
   height: 50px;
+  margin-inline: auto;
+  pointer-events: none;
 }
 
-/* Chinese text is converted to Traditional in the browser, but a picture needs its own file. */
-html[lang="zh-TW"] .store-badge img,
-html[lang="zh-HK"] .store-badge img {
-  content: url("../assets/mac-app-store-badge-zh-Hant.svg");
+.store-badge:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.btn-download {
+  min-height: 50px;
+  padding: 0 1.35rem;
+  font-size: 1rem;
 }
 
 .hero-note {
-  margin: 1rem 0 0;
-  font-size: 0.8125rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
   color: var(--text-muted);
 }
 
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+/* Each sentence stays together and moves to its own line when there is no room. */
+.hero-note span {
+  display: inline-block;
 }
 
-/* Subtitle demo */
-.subtitle-demo {
+.hero-shot {
   position: relative;
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
 }
 
-.subtitle-bar {
-  position: relative;
-  z-index: 2;
-  margin: 0 auto 1rem;
-  max-width: 92%;
-  padding: 0.85rem 1.1rem;
-  background: rgba(0, 0, 0, 0.82);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  animation: float-subtitle 4s var(--ease) infinite alternate;
-}
-
-@keyframes float-subtitle {
-  from { transform: translateY(0); }
-  to { transform: translateY(-6px); }
-}
-
-.subtitle-bar .line {
-  margin: 0;
-  text-align: center;
-  line-height: 1.45;
-}
-
-.subtitle-bar .translation {
-  font-size: clamp(0.9rem, 2.5vw, 1rem);
-  font-weight: 600;
-  color: #fff;
-}
-
-.subtitle-bar .source {
-  margin-top: 0.35rem;
-  font-size: clamp(0.8rem, 2vw, 0.875rem);
-  color: var(--text-muted);
-}
-
-.demo-window {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-card);
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-}
-
-.demo-titlebar {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.65rem 1rem;
-  background: #1a1d26;
-  border-bottom: 1px solid var(--border);
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.dot.red { background: #ff5f57; }
-.dot.yellow { background: #febc2e; }
-.dot.green { background: #28c840; }
-
-.demo-title {
-  margin-left: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--text-dim);
-}
-
-.demo-content img {
+.hero-shot img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  border-radius: clamp(10px, 1.8vw, 22px);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border);
 }
 
 /* Highlights */
 .highlights {
-  padding: 0 0 4rem;
-  margin-top: -1rem;
+  padding: 0 0 clamp(1rem, 3vw, 2rem);
 }
 
 .highlights-grid {
@@ -589,8 +515,19 @@ html[lang="zh-HK"] .store-badge img {
 }
 
 .section-header {
-  max-width: 40rem;
-  margin-bottom: 2.5rem;
+  max-width: 42rem;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.split-copy h2,
+.privacy-block h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .eyebrow {
@@ -712,33 +649,25 @@ html[lang="zh-HK"] .store-badge img {
   font-size: 0.95rem;
 }
 
-.screenshot-frame {
+.menu-shot {
   margin: 0;
-  padding: 0.75rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
 
-.screenshot-frame img {
-  border-radius: calc(var(--radius-lg) - 8px);
-  width: 100%;
-}
-
-.screenshot-frame figcaption {
-  margin-top: 0.75rem;
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--text-dim);
+.menu-shot img {
+  width: min(100%, 360px);
+  margin-inline: auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border);
 }
 
 /* Languages */
 .lang-chips {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  max-width: 58rem;
   gap: 0.5rem;
-  margin: 0 0 1.5rem;
+  margin: 0 auto 2rem;
   padding: 0;
   list-style: none;
 }
@@ -760,6 +689,10 @@ html[lang="zh-HK"] .store-badge img {
 }
 
 .lang-note {
+  max-width: 42rem;
+  margin: 0 auto 1rem;
+  text-align: center;
+  text-wrap: balance;
   color: var(--text-muted);
   font-size: 0.95rem;
 }
@@ -820,70 +753,69 @@ html[lang="zh-HK"] .store-badge img {
 }
 
 /* Install */
-.install-steps {
+.install-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .install-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.install-card {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-}
-
-.install-step {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.25rem;
-}
-
-.step-num {
-  width: 2.5rem;
-  height: 2.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 1rem;
-  background: linear-gradient(135deg, var(--accent-dim), rgba(129, 140, 248, 0.15));
-  color: var(--accent);
-  border-radius: 12px;
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--bg-card);
   border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
 }
 
-.install-step h3 {
-  margin: 0 0 0.35rem;
+.install-card h3 {
+  margin: 0 0 0.5rem;
   font-size: 1.1rem;
 }
 
-.install-step p {
-  margin: 0 0 0.75rem;
-  color: var(--text-muted);
+.install-card p {
+  margin: 0 0 1.25rem;
   font-size: 0.95rem;
+  color: var(--text-muted);
 }
 
-.code-block {
-  position: relative;
-  border-radius: var(--radius);
+/* The action sits at the bottom, so the three line up whatever the text length. */
+.install-card .btn,
+.command {
+  min-height: 44px;
+  margin-top: auto;
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.9rem;
   background: #0a0d14;
   border: 1px solid var(--border);
-  overflow: hidden;
+  border-radius: 10px;
 }
 
-.code-block pre {
-  margin: 0;
-  padding: 1rem 4.5rem 1rem 1rem;
-  overflow-x: auto;
-  font-family: var(--mono);
+.command code {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
   font-size: 0.8rem;
-  line-height: 1.55;
+  line-height: 1.5;
   color: #c8d0e0;
-}
-
-/* On narrow screens the copy button gets its own row, so it never covers a command. */
-@media (max-width: 699px) {
-  .code-block pre { padding: 3rem 1rem 1rem; }
+  background: none;
+  border-radius: 0;
 }
 
 .copy-btn {
-  position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
+  flex: none;
   padding: 0.35rem 0.65rem;
   font-family: inherit;
   font-size: 0.75rem;
@@ -907,27 +839,45 @@ html[lang="zh-HK"] .store-badge img {
 }
 
 .permissions-card {
-  margin-top: 2.5rem;
-  padding: 1.5rem 1.75rem;
+  margin-top: 1rem;
+  padding: 1.5rem;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  border-left: 3px solid var(--secondary);
 }
 
 .permissions-card h3 {
-  margin: 0 0 0.75rem;
-  font-size: 1rem;
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
 }
 
 .permissions-card ul {
+  display: grid;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+@media (min-width: 700px) {
+  .permissions-card ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .permissions-card li {
-  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.permissions-card strong {
+  display: block;
+  color: var(--text);
+}
+
+.source-note {
+  margin: 1.5rem 0 0;
+  text-align: center;
   font-size: 0.9rem;
   color: var(--text-muted);
 }
@@ -1030,6 +980,5 @@ html[lang="zh-HK"] .store-badge img {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .subtitle-bar { animation: none; }
   .btn:active { transform: none; }
 }
