@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=5c29a9302c" />
   <script>
     try {
       var l = localStorage.getItem("v2s-home-lang");
@@ -43,7 +43,7 @@
           <button type="button" class="lang-option" data-lang="zh" aria-pressed="false">中文</button>
         </div>
         <a class="btn btn-ghost btn-sm" href="https://github.com/franklioxygen/v2s" target="_blank" rel="noopener noreferrer" data-i18n="nav.github">GitHub</a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/franklioxygen/v2s/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="nav.download">Download</a>
+        <a class="btn btn-primary btn-sm" href="#get-started" data-i18n="nav.download">Download</a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" data-i18n-attr="aria-label:a11y.menuOpen">
           <span></span><span></span><span></span>
         </button>
@@ -59,60 +59,28 @@
       <a href="#languages" data-i18n="nav.languages">Languages</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
       <a href="#get-started" data-i18n="nav.getStarted">Get started</a>
-      <a href="https://github.com/franklioxygen/v2s/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="nav.download">Download</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-grid">
+      <div class="container">
         <div class="hero-copy reveal">
-          <div class="badge-row">
-            <span class="badge" data-i18n="hero.badgeOnDevice">Local-first</span>
-            <span class="badge badge-muted" data-i18n="hero.badgeMac">macOS 15+</span>
+          <img class="hero-icon" src="assets/app-icon.png" alt="" width="76" height="76" />
+          <h1 data-i18n="hero.title" data-i18n-html>Live bilingual subtitles, private by design.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">v2s turns your microphone or any app's audio into a two‑line subtitle bar at the top of your screen. Hear the original, read the translation, and stay in the window you are using.</p>
+          <div class="download-row">
+            <a class="store-badge" href="https://apps.apple.com/app/id6845206237?mt=12" target="_blank" rel="noopener noreferrer">
+              <img src="assets/mac-app-store-badge-en.svg" alt="Download on the Mac App Store" data-src-hant="assets/mac-app-store-badge-zh-Hant.svg" data-i18n-attr="src:hero.storeBadge;alt:hero.storeBadgeAlt" />
+            </a>
+            <a class="btn btn-secondary btn-download" href="https://github.com/franklioxygen/v2s/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaDownload">Download from GitHub</a>
           </div>
-          <h1 data-i18n="hero.title">v2s: Live bilingual subtitles, private by design.</h1>
-          <p class="hero-lead" data-i18n="hero.lead">
-            v2s turns microphone or app audio into a clean two-line subtitle bar for meetings, calls, streams, and videos.
-            Hear the original language, read the translation, and stay on the window you already use.
-          </p>
-          <a class="store-badge" href="https://apps.apple.com/app/id6845206237?mt=12" target="_blank" rel="noopener noreferrer">
-            <img src="assets/mac-app-store-badge-en.svg" alt="Download on the Mac App Store" data-i18n-attr="src:hero.storeBadge;alt:hero.storeBadgeAlt" />
-          </a>
-          <div class="hero-cta">
-            <a class="btn btn-secondary btn-lg" href="https://github.com/franklioxygen/v2s/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaDownload">Download from GitHub</a>
-            <a class="btn btn-ghost btn-lg" href="#get-started" data-i18n="hero.ctaQuickStart">Quick start</a>
-            <a class="btn btn-ghost btn-lg" href="https://github.com/franklioxygen/v2s" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaSource">View source</a>
-          </div>
-          <p class="hero-note" data-i18n="hero.storeNote">In mainland China, please download v2s from GitHub.</p>
+          <p class="hero-note"><span data-i18n="hero.facts">Free and open source. Requires macOS 15 or later.</span> <span data-i18n="hero.storeNote">In mainland China, download from GitHub.</span></p>
         </div>
-        <div class="hero-visual reveal reveal-delay">
-          <div class="subtitle-demo" aria-hidden="true">
-            <div class="subtitle-bar">
-              <p class="line translation" data-i18n="hero.demoTranslation">Welcome back — glad you could join today's call.</p>
-              <p class="line source" data-i18n="hero.demoSource">欢迎回来，很高兴你能参加今天的通话。</p>
-            </div>
-            <div class="demo-window">
-              <div class="demo-titlebar">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-                <span class="demo-title" data-i18n="hero.demoWindow">Zoom — Team standup</span>
-              </div>
-              <div class="demo-content">
-                <img
-                  src="images/call.webp"
-                  alt="A video call with four people"
-                  width="640"
-                  height="360"
-                  loading="eager"
-                  data-i18n-attr="alt:hero.imgAlt"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+        <figure class="hero-shot reveal reveal-delay">
+          <img src="images/subtitles.en.webp" alt="The v2s subtitle bar above a video call, with the translation over the original speech" width="1800" height="964" data-i18n-attr="src:hero.shot;alt:hero.shotAlt" />
+        </figure>
       </div>
     </section>
 
@@ -186,7 +154,7 @@
           <ol class="steps-list">
             <li>
               <strong data-i18n="howItWorks.step1Title">Install</strong>
-              <span data-i18n="howItWorks.step1Body" data-i18n-html></span>
+              <span data-i18n="howItWorks.step1Body">Get v2s from the Mac App Store, Homebrew or GitHub.</span>
             </li>
             <li>
               <strong data-i18n="howItWorks.step2Title">Configure</strong>
@@ -194,21 +162,13 @@
             </li>
             <li>
               <strong data-i18n="howItWorks.step3Title">Start</strong>
-              <span data-i18n="howItWorks.step3Body">Click Start in the menu bar — subtitles appear at the top of your screen in real time.</span>
+              <span data-i18n="howItWorks.step3Body">Click Start in the v2s menu. Subtitles appear at the top of your screen in real time.</span>
             </li>
           </ol>
         </div>
         <div class="split-visual reveal reveal-delay">
-          <figure class="screenshot-frame">
-            <img
-              src="https://github.com/user-attachments/assets/449039ee-c329-426e-a55b-ab6660c56ca7"
-              alt="v2s settings and menu bar interface"
-              width="500"
-              height="400"
-              loading="lazy"
-              data-i18n-attr="alt:howItWorks.imgAlt"
-            />
-            <figcaption data-i18n="howItWorks.caption">Menu bar controls and language settings</figcaption>
+          <figure class="menu-shot">
+            <img src="images/menu.en.webp" alt="The v2s menu with the audio source, languages and Start button" width="908" height="1560" loading="lazy" data-i18n-attr="src:howItWorks.shot;alt:howItWorks.shotAlt" />
           </figure>
         </div>
       </div>
@@ -278,49 +238,35 @@
           <p class="eyebrow" data-i18n="quickStart.eyebrow">Quick start</p>
           <h2 data-i18n="quickStart.title">From download to first subtitle in minutes.</h2>
         </header>
-        <div class="install-steps reveal">
-          <div class="install-step">
-            <span class="step-num">1</span>
-            <div>
-              <h3 data-i18n="quickStart.s1Title">Download</h3>
-              <p data-i18n="quickStart.s1Body" data-i18n-html></p>
-              <div class="code-block">
-                <pre><code>open https://github.com/franklioxygen/v2s/releases/latest</code></pre>
-                <button type="button" class="copy-btn" data-copy="open https://github.com/franklioxygen/v2s/releases/latest" data-i18n="quickStart.copy" data-i18n-attr="aria-label:quickStart.copyCmd">Copy</button>
-              </div>
+        <div class="install-grid">
+          <article class="install-card reveal">
+            <h3>Mac App Store</h3>
+            <p data-i18n="quickStart.storeBody">Installs and updates v2s for you. Not available in mainland China yet.</p>
+            <a class="btn btn-secondary" href="https://apps.apple.com/app/id6845206237?mt=12" target="_blank" rel="noopener noreferrer" data-i18n="quickStart.storeLink">Open the App Store</a>
+          </article>
+          <article class="install-card reveal">
+            <h3>Homebrew</h3>
+            <p data-i18n="quickStart.brewBody">Run this command in Terminal.</p>
+            <div class="command">
+              <code>brew install --cask franklioxygen/v2s/v2s</code>
+              <button type="button" class="copy-btn" data-copy="brew install --cask franklioxygen/v2s/v2s" data-i18n="quickStart.copy" data-i18n-attr="aria-label:quickStart.copyCmd">Copy</button>
             </div>
-          </div>
-          <div class="install-step">
-            <span class="step-num">2</span>
-            <div>
-              <h3 data-i18n="quickStart.s2Title">Install</h3>
-              <p data-i18n="quickStart.s2Body" data-i18n-html></p>
-            </div>
-          </div>
-          <div class="install-step">
-            <span class="step-num">3</span>
-            <div>
-              <h3 data-i18n="quickStart.s3Title">Build from source</h3>
-              <p data-i18n="quickStart.s3Body">Requires Xcode 26 or newer.</p>
-              <div class="code-block">
-                <pre><code>git clone https://github.com/franklioxygen/v2s.git
-cd v2s
-open v2s.xcodeproj</code></pre>
-                <button type="button" class="copy-btn" data-copy="git clone https://github.com/franklioxygen/v2s.git
-cd v2s
-open v2s.xcodeproj" data-i18n="quickStart.copy" data-i18n-attr="aria-label:quickStart.copyCmds">Copy</button>
-              </div>
-            </div>
-          </div>
+          </article>
+          <article class="install-card reveal">
+            <h3 data-i18n="quickStart.directTitle">Direct download</h3>
+            <p data-i18n="quickStart.directBody" data-i18n-html>Get the <code>.app.zip</code>, unzip it and drag <code>v2s.app</code> into Applications.</p>
+            <a class="btn btn-secondary" href="https://github.com/franklioxygen/v2s/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="quickStart.directLink">Go to the latest release</a>
+          </article>
         </div>
         <aside class="permissions-card reveal">
           <h3 data-i18n="quickStart.permsTitle">First-run permissions</h3>
           <ul>
-            <li><strong data-i18n="quickStart.perm1Title">Speech Recognition</strong> — <span data-i18n="quickStart.perm1Body">transcribe audio to text</span></li>
-            <li><strong data-i18n="quickStart.perm2Title">Microphone</strong> — <span data-i18n="quickStart.perm2Body">when using mic as input</span></li>
-            <li><strong data-i18n="quickStart.perm3Title">Audio Capture</strong> — <span data-i18n="quickStart.perm3Body">when capturing another app's audio</span></li>
+            <li><strong data-i18n="quickStart.perm1Title">Speech Recognition</strong><span data-i18n="quickStart.perm1Body">transcribe audio to text</span></li>
+            <li><strong data-i18n="quickStart.perm2Title">Microphone</strong><span data-i18n="quickStart.perm2Body">when using mic as input</span></li>
+            <li><strong data-i18n="quickStart.perm3Title">Audio Capture</strong><span data-i18n="quickStart.perm3Body">when capturing another app's audio</span></li>
           </ul>
         </aside>
+        <p class="source-note reveal" data-i18n="quickStart.sourceNote" data-i18n-html>Prefer to build it yourself? Clone the <a href="https://github.com/franklioxygen/v2s" target="_blank" rel="noopener noreferrer">source</a> and open <code>v2s.xcodeproj</code> in Xcode 26 or newer.</p>
       </div>
     </section>
 
@@ -331,7 +277,7 @@ open v2s.xcodeproj" data-i18n="quickStart.copy" data-i18n-attr="aria-label:quick
           <p data-i18n="cta.body">Free, open source, and built for macOS. Download v2s and keep your conversations accessible.</p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/franklioxygen/v2s/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="cta.download">Download latest</a>
+          <a class="btn btn-primary btn-lg" href="https://apps.apple.com/app/id6845206237?mt=12" target="_blank" rel="noopener noreferrer" data-i18n="cta.download">Get it from the Mac App Store</a>
           <a class="btn btn-secondary btn-lg" href="https://github.com/franklioxygen/v2s" target="_blank" rel="noopener noreferrer" data-i18n="cta.star">Star on GitHub</a>
         </div>
       </div>
@@ -351,7 +297,7 @@ open v2s.xcodeproj" data-i18n="quickStart.copy" data-i18n-attr="aria-label:quick
     </div>
   </footer>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/i18n.js?v=fd571157ab"></script>
+  <script src="js/main.js?v=17466edfcf" defer></script>
 </body>
 </html>

@@ -1,12 +1,13 @@
 const assert = require("node:assert/strict");
-const { existsSync, readFileSync } = require("node:fs");
+const { createHash } = require("node:crypto");
+const { existsSync, readdirSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 
 const source = readFileSync(join(__dirname, "../../docs/js/i18n.js"), "utf8");
 
-function createI18n(language, storedLang = null, languages = [language]) {
+function createI18n(language, storedLang = null, languages = [language], elements = {}) {
   const scripts = [];
   const storage = new Map([["v2s-home-lang", storedLang]]);
   const document = {
@@ -14,7 +15,7 @@ function createI18n(language, storedLang = null, languages = [language]) {
     head: { appendChild: (script) => scripts.push(script) },
     createElement: () => ({}),
     querySelector: () => null,
-    querySelectorAll: () => [],
+    querySelectorAll: (selector) => elements[selector] ?? [],
     dispatchEvent: () => {},
   };
   const window = {};
@@ -121,10 +122,52 @@ test("keeps Simplified Chinese when the converter cannot load or initialize", ()
   assert.equal(document.documentElement.lang, "zh-CN");
 });
 
-test("uses an existing Mac App Store badge in each language", () => {
-  const badges = ["en-US", "zh-CN"].map((language) => createI18n(language).i18n.t("hero.storeBadge"));
-  assert.equal(new Set(badges).size, 2);
-  for (const badge of [...badges, "assets/mac-app-store-badge-zh-Hant.svg"]) {
-    assert.ok(existsSync(join(__dirname, "../../docs", badge)), badge);
+const docs = join(__dirname, "../../docs");
+const indexPage = readFileSync(join(docs, "index.html"), "utf8");
+
+test("uses existing pictures in each language", () => {
+  for (const key of ["hero.storeBadge", "hero.shot", "howItWorks.shot"]) {
+    const pictures = ["en-US", "zh-CN"].map((language) => createI18n(language).i18n.t(key));
+    assert.equal(new Set(pictures).size, 2, key);
+    for (const picture of pictures) assert.ok(existsSync(join(docs, picture)), picture);
+  }
+  for (const [, picture] of indexPage.matchAll(/data-src-hant="([^"]+)"/g)) {
+    assert.ok(existsSync(join(docs, picture)), picture);
+  }
+});
+
+test("has every string the page asks for in both languages", () => {
+  const keys = [...indexPage.matchAll(/data-i18n(?:-href)?="([^"]+)"/g)].map((match) => match[1]);
+  for (const [, spec] of indexPage.matchAll(/data-i18n-attr="([^"]+)"/g)) {
+    keys.push(...spec.split(";").map((pair) => pair.split(":")[1].trim()));
+  }
+  assert.ok(keys.length > 50);
+  const english = createI18n("en-US").i18n;
+  const chinese = createI18n("zh-CN").i18n;
+  for (const key of new Set(keys)) {
+    assert.notEqual(english.t(key), "", `en ${key}`);
+    assert.notEqual(chinese.t(key), "", `zh ${key}`);
+  }
+});
+
+test("keeps an attribute when its string is missing", () => {
+  const attributes = { "data-i18n-attr": "src:missing.picture;alt:hero.storeBadgeAlt", src: "badge.svg" };
+  const image = {
+    getAttribute: (name) => attributes[name] ?? null,
+    setAttribute: (name, value) => { attributes[name] = value; },
+  };
+  const { i18n } = createI18n("en-US", null, ["en-US"], { "[data-i18n-attr]": [image] });
+  i18n.applyLang("en");
+  assert.equal(attributes.src, "badge.svg");
+  assert.equal(attributes.alt, "Download on the Mac App Store");
+});
+
+test("loads scripts and styles by their current fingerprint (run scripts/stamp_docs.py)", () => {
+  for (const page of readdirSync(docs).filter((name) => name.endsWith(".html"))) {
+    const html = readFileSync(join(docs, page), "utf8");
+    for (const [, file, fingerprint] of html.matchAll(/(?:href|src)="((?:css|js)\/[\w.-]+)(?:\?v=([0-9a-f]*))?"/g)) {
+      const expected = createHash("sha256").update(readFileSync(join(docs, file))).digest("hex").slice(0, 10);
+      assert.equal(fingerprint, expected, `${page} loads ${file}`);
+    }
   }
 });
