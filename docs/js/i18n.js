@@ -27,7 +27,7 @@
       },
       hero: {
         badgeOnDevice: "Local-first",
-        badgeMac: "macOS 26+",
+        badgeMac: "macOS 15+",
         title: "v2s: Live bilingual subtitles, private by design.",
         lead:
           "v2s turns microphone or app audio into a clean two-line subtitle bar for meetings, calls, streams, and videos. Hear the original language, read the translation, and stay on the window you already use.",
@@ -37,7 +37,7 @@
         demoTranslation: "Welcome back — glad you could join today's call.",
         demoSource: "欢迎回来，很高兴你能参加今天的通话。",
         demoWindow: "Zoom — Team standup",
-        imgAlt: "v2s subtitle overlay on a video call",
+        imgAlt: "A video call with four people",
       },
       highlights: {
         h1Title: "Private by design",
@@ -136,7 +136,7 @@
         s2Body:
           "Unzip and drag <code>v2s.app</code> into Applications, then launch from the menu bar.",
         s3Title: "Build from source",
-        s3Body: "Requires Xcode and macOS 26+ for speech and translation APIs.",
+        s3Body: "Requires Xcode 26 or newer.",
         copy: "Copy",
         copied: "Copied",
         copyFailed: "Failed",
@@ -189,7 +189,7 @@
       },
       hero: {
         badgeOnDevice: "本地优先",
-        badgeMac: "macOS 26+",
+        badgeMac: "macOS 15+",
         title: "v2s：重视隐私的实时双语字幕。",
         lead:
           "v2s 将麦克风或应用音频转换为简洁的双行字幕条，适用于会议、通话、直播和视频。一边听原语言，一边读翻译，无需切换窗口。",
@@ -199,7 +199,7 @@
         demoTranslation: "欢迎回来，很高兴你能参加今天的通话。",
         demoSource: "Welcome back — glad you could join today's call.",
         demoWindow: "Zoom — 团队站会",
-        imgAlt: "v2s 在视频会议上的字幕叠加效果",
+        imgAlt: "四个人的视频会议",
       },
       highlights: {
         h1Title: "隐私优先",
@@ -284,7 +284,7 @@
         s2Title: "安装",
         s2Body: "解压后将 <code>v2s.app</code> 拖入「应用程序」，从菜单栏启动。",
         s3Title: "从源码构建",
-        s3Body: "需要 Xcode 与 macOS 26+（语音与翻译 API）。",
+        s3Body: "需要 Xcode 26 或更高版本。",
         copy: "复制",
         copied: "已复制",
         copyFailed: "失败",
