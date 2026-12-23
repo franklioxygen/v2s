@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { readFileSync } = require("node:fs");
+const { existsSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
@@ -119,4 +119,12 @@ test("keeps Simplified Chinese when the converter cannot load or initialize", ()
   scripts[0].onload();
   assert.equal(i18n.t("nav.download"), "下载");
   assert.equal(document.documentElement.lang, "zh-CN");
+});
+
+test("uses an existing Mac App Store badge in each language", () => {
+  const badges = ["en-US", "zh-CN"].map((language) => createI18n(language).i18n.t("hero.storeBadge"));
+  assert.equal(new Set(badges).size, 2);
+  for (const badge of [...badges, "assets/mac-app-store-badge-zh-Hant.svg"]) {
+    assert.ok(existsSync(join(__dirname, "../../docs", badge)), badge);
+  }
 });
