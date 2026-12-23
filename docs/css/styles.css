@@ -804,7 +804,7 @@ html[data-lang="zh"] body {
 
 .install-step {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -849,6 +849,11 @@ html[data-lang="zh"] body {
   font-size: 0.8rem;
   line-height: 1.55;
   color: #c8d0e0;
+}
+
+/* On narrow screens the copy button gets its own row, so it never covers a command. */
+@media (max-width: 699px) {
+  .code-block pre { padding: 3rem 1rem 1rem; }
 }
 
 .copy-btn {
