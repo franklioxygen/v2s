@@ -851,6 +851,11 @@ html[data-lang="zh"] body {
   color: #c8d0e0;
 }
 
+/* On narrow screens the copy button gets its own row, so it never covers a command. */
+@media (max-width: 699px) {
+  .code-block pre { padding: 3rem 1rem 1rem; }
+}
+
 .copy-btn {
   position: absolute;
   top: 0.65rem;
