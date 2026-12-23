@@ -64,4 +64,21 @@ final class TranscriptSummarizerTests: XCTestCase {
         XCTAssertFalse(summary.contains("！ "))
         XCTAssertFalse(summary.contains("？ "))
     }
+
+    func testGenerativeSummaryIsOffInTheChinaMainlandStorefront() {
+        XCTAssertFalse(GenerativeSummaryPolicy.isAllowed(storefrontCountryCode: "CHN", regionCode: "CN"))
+        XCTAssertFalse(GenerativeSummaryPolicy.isAllowed(storefrontCountryCode: "CHN", regionCode: "US"))
+    }
+
+    func testGenerativeSummaryIsOnInOtherStorefronts() {
+        for storefront in ["USA", "HKG", "MAC", "TWN", "SGP"] {
+            XCTAssertTrue(GenerativeSummaryPolicy.isAllowed(storefrontCountryCode: storefront, regionCode: "CN"))
+        }
+    }
+
+    func testGenerativeSummaryFollowsTheRegionWhenTheStorefrontIsUnknown() {
+        XCTAssertFalse(GenerativeSummaryPolicy.isAllowed(storefrontCountryCode: nil, regionCode: "CN"))
+        XCTAssertTrue(GenerativeSummaryPolicy.isAllowed(storefrontCountryCode: nil, regionCode: "US"))
+        XCTAssertTrue(GenerativeSummaryPolicy.isAllowed(storefrontCountryCode: nil, regionCode: nil))
+    }
 }
