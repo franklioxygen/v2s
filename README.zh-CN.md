@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/id6845206237?mt=12"><img src="docs/assets/mac-app-store-badge-zh-CN.svg" alt="Mac App Store 下载" height="48"></a>
+  <a href="https://apps.apple.com/app/id6845206237?mt=12"><img src="docs/assets/mac-app-store-badge-zh-CN.svg" alt="Mac App Store 下载" width="169"></a>
 </p>
 
 <p align="center">

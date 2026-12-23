@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/id6845206237?mt=12"><img src="docs/assets/mac-app-store-badge-en.svg" alt="Download on the Mac App Store" height="48"></a>
+  <a href="https://apps.apple.com/app/id6845206237?mt=12"><img src="docs/assets/mac-app-store-badge-en.svg" alt="Download on the Mac App Store" width="188"></a>
 </p>
 
 <p align="center">
