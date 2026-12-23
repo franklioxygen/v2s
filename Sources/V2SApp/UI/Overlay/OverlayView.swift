@@ -28,6 +28,9 @@ struct OverlayView: View {
             syncPassThroughBubble(bubble)
         }
         .modifier(OverlayTranslationHostModifier(model: model))
+        // The scrollbar and the buttons are separate panels at fixed screen
+        // positions, so this panel must not mirror when macOS runs in Arabic.
+        .environment(\.layoutDirection, .leftToRight)
     }
 
     @ViewBuilder

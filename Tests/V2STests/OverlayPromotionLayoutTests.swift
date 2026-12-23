@@ -147,6 +147,32 @@ final class OverlayPromotionLayoutTests: XCTestCase {
         XCTAssertEqual(model.overlayHistoryScrollOffset, 0)
     }
 
+    /// macOS mirrors the whole app on an Arabic system. The overlay's scrollbar is a
+    /// separate panel on the right, so mirrored captions would run underneath it.
+    func testArabicSystemDoesNotMirrorTheOverlay() async throws {
+        guard ProcessInfo.processInfo.environment["V2S_OVERLAY_LAYOUT_INTEGRATION"] == "1" else {
+            throw XCTSkip("Set V2S_OVERLAY_LAYOUT_INTEGRATION=1 to render the native overlay")
+        }
+        let size = NSSize(width: 420, height: 160)
+        let (model, _, window, _) = try makeDraftWindow(
+            ["Let's start with the launch."], translation: "لنبدأ بالإطلاق.", size: size)
+        defer { window.close(); model.stopSession() }
+
+        var images: [Data] = []
+        for direction in [LayoutDirection.leftToRight, .rightToLeft] {
+            let host = NSHostingView(rootView: OverlayView(model: model, interactionState: OverlayInteractionState())
+                .environment(\.layoutDirection, direction))
+            window.contentView = host
+            host.frame = NSRect(origin: .zero, size: size)
+            try await Task.sleep(nanoseconds: 100_000_000)
+            XCTAssertFalse(try snapshot(host, name: "direction-\(direction)").isEmpty)
+            let bitmap = try XCTUnwrap(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+            host.cacheDisplay(in: host.bounds, to: bitmap)
+            images.append(try XCTUnwrap(bitmap.representation(using: .png, properties: [:])))
+        }
+        XCTAssertEqual(images[0], images[1])
+    }
+
     private func makeDraftWindow(_ parts: [String], translation: String, size: NSSize) throws
         -> (AppModel, NSHostingView<OverlayView>, NSWindow, UUID) {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("row-layout-\(UUID()).json")
