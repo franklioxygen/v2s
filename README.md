@@ -1,21 +1,12 @@
-# v2s
-
 <p align="center">
-  <img src="Assets.xcassets/AppIcon.appiconset/AppIcon-256.png" alt="v2s app icon" width="256" height="256">
+  <img width="128" height="128" alt="v2s app icon" src="Assets.xcassets/AppIcon.appiconset/AppIcon-256.png" />
 </p>
 
-<p align="center">
-  <strong>Live bilingual subtitles for meetings, calls, streams, and videos on macOS.</strong>
-</p>
+<h1 align="center">v2s</h1>
 
 <p align="center">
-  v2s turns microphone input or app audio into a clean two-line subtitle bar so you can follow speech in one language and read it in another without leaving the screen you are already using.
-</p>
-
-<p align="center">
-  <a href="https://franklioxygen.github.io/v2s/">Website</a>
-  ·
-  <a href="README.zh-CN.md">中文文档</a>
+  <strong>Hear one language, read another.</strong><br />
+  A Mac app that adds live bilingual subtitles to calls, videos, streams and conversations.
 </p>
 
 <p align="center">
@@ -23,85 +14,128 @@
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b65167ee-ae7e-4e37-8316-ebd200ae89a7" alt="Mar-20-2026 11-08-59">
+  <a href="#install">Other ways to install</a>
+  &nbsp;·&nbsp;
+  <a href="https://franklioxygen.github.io/v2s/">Website</a>
+  &nbsp;·&nbsp;
+  <a href="README.zh-CN.md">中文</a>
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/449039ee-c329-426e-a55b-ab6660c56ca7" alt="Screenshot 2026-03-25 at 1 10 39 PM" width="500">
+  <img width="900" alt="A video call with the v2s subtitle bar above it, showing an English translation and the original Japanese" src="docs/images/subtitles.en.webp" />
 </p>
 
-## Why v2s
+In a meeting that isn't in your language? Watching a stream that has no subtitles? v2s listens to the app, shows the translation at the top of your screen and keeps the original words right below it. You never have to leave the window you are using.
 
-- Follow live conversations with translated subtitles pinned at the top of your screen.
-- Capture from your microphone or from a specific macOS app instead of your entire system mix.
-- Keep the original speech and the translated line visible together for fast context switching.
-- Stay in a lightweight menu bar workflow instead of juggling browser tabs or full-screen caption apps.
+v2s is free and open source. There is no account to create, and your audio never goes to a v2s server, because there isn't one.
 
-## Features
+## What You Can Do
 
-- Menu bar app built for always-available subtitle access.
-- Live subtitle overlay with translated text on the first line and source text on the second.
-- Audio source selection for microphones and running macOS apps.
-- Speech transcription powered by Apple's Speech frameworks, preferring on-device recognition.
-- On-device translation powered by Apple Translation.
-- Transcript summarization powered by Apple Intelligence, falling back to an on-device extractive summary when Apple Intelligence is unavailable.
-- Overlay styling controls so the subtitle bar stays readable on top of real work.
+### Caption one app, or your microphone
 
-## Input and Subtitle Languages
+Pick a browser, a video player or a meeting app, and v2s listens to that app only, not to everything your Mac plays. Use the microphone for people in the same room. You can also run several sources at once, each with its own languages.
 
-v2s asks Apple's Speech and Translation frameworks which languages the current Mac supports, so the choices automatically follow OS and model updates. Regional variants are collapsed in the UI, while meaningful script variants such as Simplified and Traditional Chinese remain separate. Apple Translation availability is also checked for each source/destination pair before a session starts.
+<p align="center">
+  <img width="360" alt="The v2s menu, with a source, two languages, a mode and subtitle settings" src="docs/images/menu.en.webp" />
+</p>
 
-## Privacy
+### Keep the whole conversation
 
-- No account, cloud backend, analytics, or telemetry.
-- v2s has no cloud backend and does not send audio or subtitle text to its own servers.
-- Translation uses Apple's on-device Translation framework. Some language packs may need to be downloaded first through System Settings.
-- Speech recognition prefers Apple's on-device models, and v2s picks a language variant that has a local model whenever one exists.
-- Some languages have no on-device model on a given Mac — this is common on Intel Macs, and for languages outside the modern Speech stack. Those run through Apple's server-based recognition, which needs a network connection, is subject to Apple's service quotas, and sends captured speech to Apple under Apple's privacy terms.
-- Voice activity detection runs the [Silero VAD](THIRD_PARTY_NOTICES.md) model through Apple's system Core ML framework; v2s bundles no third-party inference runtime, and the [conversion is reproducible](scripts/convert_silero_vad_coreml.py).
+Missed something? Open the transcript, switch between the original and the translation, and copy what you need. **Summarize** gives you the short version of a long call.
 
-## Getting Started
+<p align="center">
+  <img width="600" alt="The transcript window with the translated text of a meeting" src="docs/images/transcript.en.webp" />
+</p>
 
-### Install with Homebrew
+### Make it easy to read
+
+Change the text size, colors, outline, background, width and position until the subtitles suit your screen.
+
+<p align="center">
+  <img width="600" alt="The subtitle settings for color, size, width and opacity" src="docs/images/settings.en.webp" />
+</p>
+
+### And more
+
+| Setting | Good for |
+| --- | --- |
+| **Attach to Source** | Keeping the subtitles with the app you are listening to |
+| **Invisible in Recording** | Sharing or recording your screen without the subtitles |
+| **Glossary** | Getting names and technical terms translated the way you want |
+| **Display** | Showing only the translation, or only the original |
+
+Clicks go through the subtitle bar to the window behind it, except on its own small buttons.
+
+## Install
+
+You need macOS 15 or newer, on a Mac with Apple silicon or an Intel processor.
+
+Choose one of these. All of them install the same free app.
+
+- **Mac App Store:** [get v2s](https://apps.apple.com/app/id6845206237?mt=12). This is the easiest way, and the App Store keeps it up to date. It is not available in mainland China.
+- **Homebrew:** run the command below.
+- **Direct download:** get the `.app.zip` file from the [latest release](https://github.com/franklioxygen/v2s/releases/latest), unzip it and move `v2s.app` to Applications.
 
 ```bash
 brew install --cask franklioxygen/v2s/v2s
 ```
 
-Releases are signed with a Developer ID and notarized by Apple, so the app opens
-directly after install.
+The Homebrew and direct versions are notarized by Apple and have a built-in updater. New versions can reach them before the App Store.
 
-If you already have `v2s.app` in your Applications folder from a manual install,
-add `--adopt` so Homebrew takes over the existing copy instead of refusing to
-overwrite it.
+<details>
+<summary>More about Homebrew</summary>
 
-Updates arrive through the in-app updater. To let Homebrew handle them instead,
-run `brew upgrade --cask --greedy v2s`.
+If `v2s.app` is already in your Applications folder, add `--adopt` so that Homebrew takes over that copy instead of refusing to overwrite it:
 
-### Install manually
+```bash
+brew install --cask --adopt franklioxygen/v2s/v2s
+```
 
-1. Download the latest `.app.zip` from [Releases](https://github.com/franklioxygen/v2s/releases).
-2. Unzip and move `v2s.app` to your Applications folder.
+To update through Homebrew instead of inside the app:
 
-### First run
+```bash
+brew upgrade --cask --greedy v2s
+```
 
-1. Launch v2s — it appears as an icon in your menu bar.
-2. Select an input source (a running app or microphone).
-3. Choose your input and subtitle languages.
-4. Click **Start**.
+</details>
 
-v2s will ask for permissions on first use:
+## Get Started
 
-- **Speech Recognition** — to transcribe audio into text.
-- **Microphone** — when using a microphone as the input source.
-- **Audio Capture** — when capturing audio from another app.
+1. **Open v2s.** Its icon appears in the menu bar at the top of your screen. Click it.
+2. **Choose a source:** the app you want to understand, or your microphone.
+3. **Choose two languages:** the one being spoken and the one you want to read. If your Mac needs a language download, v2s starts it or shows you where to get it in System Settings.
+4. **Click Start.** The first time, macOS asks you to allow speech recognition, and the microphone or audio from other apps.
 
-## Requirements
+### Which mode should I use?
 
-- Speech transcription and translation require macOS 26 or newer
-- Apple silicon and Intel Macs are supported. Which speech languages are available, and whether they recognize on device, depends on the Mac and the selected language.
+| Mode | Good for | What to expect |
+| --- | --- | --- |
+| **Balanced** | Most calls and videos | Readable sentences without much delay |
+| **Follow** | Live meetings and streams | The fastest subtitles, in shorter pieces |
+| **Reading** | Lectures and courses | Fuller sentences that appear a little later |
 
-## Building from Source
+## Languages
+
+v2s offers the languages that Apple's speech recognition and translation support on your Mac, so the list depends on your Mac and grows with macOS. On macOS 26 or newer, v2s uses Apple's newer speech recognition where your Mac and language support it.
+
+The app itself is available in English, Simplified Chinese, Spanish, German, Japanese, French, Korean, Arabic, Portuguese and Russian.
+
+## Privacy
+
+- **Nothing is collected.** No account, no analytics, no ads and no tracking.
+- **Translation happens on your Mac.**
+- **Speech recognition happens on your Mac whenever it can.** Some languages have no on-device model on some Macs, most often Intel ones. For those, macOS sends the audio to Apple's servers, which needs an internet connection. v2s tells you when this is the case.
+- **Transcripts are not saved.** They stay in memory until you clear them or quit v2s.
+
+Read the full [privacy policy](https://franklioxygen.github.io/v2s/privacy.html).
+
+## Feedback
+
+Found a bug or missing something? [Open an issue](https://github.com/franklioxygen/v2s/issues).
+
+## Build from Source
+
+You need Xcode 26 or newer.
 
 ```bash
 git clone https://github.com/franklioxygen/v2s.git
@@ -109,17 +143,19 @@ cd v2s
 open v2s.xcodeproj
 ```
 
-Or from the terminal:
+Or build it in the terminal:
 
 ```bash
 xcodebuild -project v2s.xcodeproj -scheme v2s -configuration Debug build
 ```
 
-To build specifically for an Intel Mac:
+To build for an Intel Mac:
 
 ```bash
 swift build -c release --arch x86_64
 ```
+
+v2s finds speech with the [Silero VAD](THIRD_PARTY_NOTICES.md) model, which runs on Apple's Core ML. You can reproduce the converted model with [this script](scripts/convert_silero_vad_coreml.py).
 
 ## License
 

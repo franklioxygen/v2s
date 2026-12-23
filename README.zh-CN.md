@@ -1,21 +1,12 @@
-# v2s
-
 <p align="center">
-  <img src="Assets.xcassets/AppIcon.appiconset/AppIcon-256.png" alt="v2s 应用图标" width="256" height="256">
+  <img width="128" height="128" alt="v2s 应用图标" src="Assets.xcassets/AppIcon.appiconset/AppIcon-256.png" />
 </p>
 
-<p align="center">
-  <strong>macOS 上适用于会议、通话、直播和视频的实时双语字幕。</strong>
-</p>
+<h1 align="center">v2s</h1>
 
 <p align="center">
-  v2s 可以将麦克风输入或指定应用的音频转换成简洁的双行字幕条，让你在不离开当前屏幕的情况下，一边听原语言，一边看目标语言字幕。
-</p>
-
-<p align="center">
-  <a href="https://franklioxygen.github.io/v2s/">官网</a>
-  ·
-  <a href="README.md">English Doc</a>
+  <strong>听外语，看母语。</strong><br />
+  一款 Mac App，给通话、视频、直播和面对面交谈加上实时双语字幕。
 </p>
 
 <p align="center">
@@ -23,79 +14,128 @@
 </p>
 
 <p align="center">
-  App Store 版暂未在中国大陆上架，可以改用 Homebrew 或手动安装。
+  <a href="#安装">其他安装方式</a>
+  &nbsp;·&nbsp;
+  <a href="https://franklioxygen.github.io/v2s/">官网</a>
+  &nbsp;·&nbsp;
+  <a href="README.md">English</a>
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b65167ee-ae7e-4e37-8316-ebd200ae89a7" alt="Mar-20-2026 11-08-59">
+  <img width="900" alt="视频通话上方的 v2s 字幕栏，同时显示中文译文和英文原文" src="docs/images/subtitles.zh-CN.webp" />
 </p>
+
+开会时对方说的不是你的母语？看的直播没有字幕？v2s 会听取那个 App 的声音，把译文显示在屏幕顶部，原文就在下面一行。你不用离开正在用的窗口。
+
+v2s 免费、开源。不需要注册账号，你的声音也不会传到 v2s 的服务器，因为根本没有这样的服务器。
+
+## 能做什么
+
+### 给某个 App 或麦克风加字幕
+
+选择浏览器、视频播放器或会议软件，v2s 就只听这一个 App，不会听 Mac 上的其他声音。和身边的人交谈时可以用麦克风。你也可以同时开启多个来源，每个来源单独设置语言。
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/449039ee-c329-426e-a55b-ab6660c56ca7" alt="Screenshot 2026-03-25 at 1 10 39 PM" width="500">
+  <img width="360" alt="v2s 菜单，可以选择来源、两种语言、模式和字幕样式" src="docs/images/menu.zh-CN.webp" />
 </p>
 
-## 功能特性
+### 保留整段对话
 
-- **菜单栏常驻应用**：启动后常驻于 macOS 菜单栏，随时可打开和控制字幕。
-- **双语字幕悬浮条**：第一行显示翻译结果，第二行显示原始语音文本，便于快速对照。
-- **灵活的音频输入**：既可使用麦克风，也可只捕获某个正在运行的 macOS 应用音频。
-- **语音转写**：基于 Apple Speech 框架，优先使用本地语音识别。
-- **本地翻译**：基于 Apple Translation 框架进行翻译处理。
-- **AI 摘要**：基于 Apple Intelligence 对字幕记录进行智能摘要；当 Apple Intelligence 不可用时，自动回退到本地提取式摘要，同样可以快速掌握对话要点。
-- **可调节的字幕样式**：支持调整悬浮条样式，保证字幕在真实工作场景中依然清晰可读。
+有一句没跟上？打开字幕记录，在原文和译文之间切换，复制需要的内容。会议太长时，打开「摘要」就能快速看到重点。
 
-## 输入与字幕语言
+<p align="center">
+  <img width="600" alt="字幕记录窗口，显示一场会议的译文" src="docs/images/transcript.zh-CN.webp" />
+</p>
 
-v2s 会向 Apple 的 Speech 与 Translation 框架查询当前 Mac 支持的语言，因此语言选项会自动跟随系统与模型更新。界面会合并地区变体，但保留简体中文和繁体中文等有实际意义的文字变体。开始会话前，v2s 还会检查 Apple Translation 是否支持所选的源语言与目标语言组合。
+### 调到看着舒服
 
-## 隐私保护
+字号、颜色、描边、背景、宽度和位置都能改，调到适合你的屏幕为止。
 
-- 无需账号，也没有云端后台、分析或遥测。
-- v2s 没有云端后台，也不会把音频或字幕文本发送到自己的服务器。
-- 翻译依赖 Apple 的本地 Translation 框架，部分语言包可能需要先在系统设置中下载。
-- 语音识别优先使用 Apple 的本地模型；当某个语言存在本地模型时，v2s 会优先选用带本地模型的地区变体。
-- 部分语言在特定 Mac 上没有本地模型（Intel Mac 以及新版 Speech 技术栈未覆盖的语言尤其常见），这些语言会走 Apple 的服务器识别：需要网络连接，受 Apple 服务配额限制，并会依据 Apple 的隐私条款将捕获的语音发送给 Apple。
+<p align="center">
+  <img width="600" alt="字幕设置，可以调整颜色、字号、宽度和透明度" src="docs/images/settings.zh-CN.webp" />
+</p>
 
-## 快速开始
+### 还有这些
 
-### 使用 Homebrew 安装
+| 设置 | 适合什么时候用 |
+| --- | --- |
+| **附着到源应用** | 让字幕跟着你正在听的 App |
+| **录屏中隐藏** | 共享屏幕或录屏时，不让别人看到字幕 |
+| **术语表** | 让人名和专业术语按你想要的方式翻译 |
+| **显示** | 只看译文，或只看原文 |
+
+除了字幕栏自己的小按钮，点击会直接落到后面的窗口上。
+
+## 安装
+
+需要 macOS 15 或更高版本，Apple 芯片和 Intel 的 Mac 都可以用。
+
+下面的方式任选一种，装的都是同一个免费 App。
+
+- **Mac App Store**：[获取 v2s](https://apps.apple.com/app/id6845206237?mt=12)。这是最简单的方式，由 App Store 负责更新。中国大陆区暂未上架，请用下面两种方式。
+- **Homebrew**：运行下面的命令。
+- **直接下载**：从[最新版本](https://github.com/franklioxygen/v2s/releases/latest)页面下载 `.app.zip`，解压后把 `v2s.app` 移到「应用程序」文件夹。
 
 ```bash
 brew install --cask franklioxygen/v2s/v2s
 ```
 
-发布版本使用 Developer ID 签名并通过了 Apple 公证，安装后可以直接打开。
+Homebrew 版和直接下载版都经过 Apple 公证，并自带更新功能。新版本可能比 App Store 更早到。
 
-如果之前手动安装过、`Applications` 里已经有 `v2s.app`，请加上 `--adopt`，让
-Homebrew 接管现有副本，而不是因为无法覆盖而报错。
+<details>
+<summary>Homebrew 的更多用法</summary>
 
-更新由应用内的更新器负责。如果希望改由 Homebrew 管理更新，可以运行
-`brew upgrade --cask --greedy v2s`。
+如果「应用程序」里已经有 `v2s.app`，请加上 `--adopt`，让 Homebrew 接管这个副本，而不是因为无法覆盖而报错：
 
-### 手动安装
+```bash
+brew install --cask --adopt franklioxygen/v2s/v2s
+```
 
-1. 从 [Releases](https://github.com/franklioxygen/v2s/releases) 页面下载最新的 `.app.zip`。
-2. 解压后将 `v2s.app` 移动到 `Applications` 文件夹。
+如果想用 Homebrew 更新，而不是在 App 里更新：
 
-### 首次运行
+```bash
+brew upgrade --cask --greedy v2s
+```
 
-1. 启动 v2s，它会以图标形式出现在菜单栏中。
-2. 选择输入源：麦克风或某个正在运行的应用。
-3. 选择输入语言和字幕语言。
-4. 点击 **Start**。
+</details>
 
-首次使用时，v2s 会请求以下权限：
+## 开始使用
 
-- **Speech Recognition**：用于将音频转写为文本。
-- **Microphone**：当输入源为麦克风时需要。
-- **Audio Capture**：当输入源为其他应用时需要。
+1. **打开 v2s**。图标会出现在屏幕顶部的菜单栏里，点一下它。
+2. **选择来源**：你想听懂的那个 App，或者麦克风。
+3. **选择两种语言**：对方说的语言，和你想看的语言。如果 Mac 需要下载语言包，v2s 会自动开始下载，或告诉你在「系统设置」的哪里下载。
+4. **点击「开始」**。第一次使用时，macOS 会请你允许语音识别，以及使用麦克风或其他 App 的音频。
 
-## 环境要求
+### 该选哪种模式？
 
-- 语音转写和翻译功能需要 macOS 26 或更高版本
-- 支持 Apple 芯片和 Intel Mac；可用的语音语言以及能否在本地识别，取决于具体 Mac 和所选语言。
+| 模式 | 适合 | 效果 |
+| --- | --- | --- |
+| **平衡** | 大多数通话和视频 | 句子好读，延迟也不大 |
+| **跟随** | 会议和直播 | 字幕出得最快，但句子更短 |
+| **阅读** | 讲座和课程 | 句子更完整，但出现得稍晚 |
+
+## 支持的语言
+
+v2s 提供 Apple 语音识别和翻译在你的 Mac 上支持的语言，所以具体有哪些取决于你的 Mac，也会随 macOS 更新而增加。在 macOS 26 或更高版本上，只要你的 Mac 和所选语言支持，v2s 就会使用 Apple 新一代的语音识别。
+
+App 界面有英语、简体中文、西班牙语、德语、日语、法语、韩语、阿拉伯语、葡萄牙语和俄语。
+
+## 隐私
+
+- **不收集任何数据**。没有账号、统计分析、广告或追踪。
+- **翻译在你的 Mac 上完成。**
+- **语音识别尽量在你的 Mac 上完成**。有些语言在部分 Mac 上没有本地模型，Intel Mac 尤其常见。这时 macOS 会把声音发给 Apple 的服务器识别，需要联网，v2s 会提示你。
+- **字幕记录不会存到硬盘**。它只保留在内存里，清空或退出 v2s 后就没有了。
+
+完整内容请看[隐私政策](https://franklioxygen.github.io/v2s/privacy.html#zh)。
+
+## 反馈
+
+遇到问题，或者想要新功能？欢迎[提交 issue](https://github.com/franklioxygen/v2s/issues)。
 
 ## 从源码构建
+
+需要 Xcode 26 或更高版本。
 
 ```bash
 git clone https://github.com/franklioxygen/v2s.git
@@ -103,17 +143,19 @@ cd v2s
 open v2s.xcodeproj
 ```
 
-也可以直接使用终端构建：
+也可以在终端里构建：
 
 ```bash
 xcodebuild -project v2s.xcodeproj -scheme v2s -configuration Debug build
 ```
 
-如需专门为 Intel Mac 构建：
+为 Intel Mac 构建：
 
 ```bash
 swift build -c release --arch x86_64
 ```
+
+v2s 用 [Silero VAD](THIRD_PARTY_NOTICES.md) 模型判断有没有人在说话，模型由 Apple 的 Core ML 运行。转换后的模型可以用[这个脚本](scripts/convert_silero_vad_coreml.py)重新生成。
 
 ## 许可证
 
